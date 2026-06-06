@@ -1,0 +1,38 @@
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { defineConfig, loadEnv } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    plugins: [
+      tanstackStart({
+        server: { entry: "server" },
+      }),
+      nitro({
+        preset: "vercel",
+        output: {
+          dir: ".vercel/output",
+          publicDir: ".vercel/output/static",
+          serverDir: ".vercel/output/functions/__server.func",
+        },
+      }),
+      react(),
+      tailwindcss(),
+      tsconfigPaths(),
+    ],
+    server: {
+      proxy: {
+        "/api": {
+          target: env.VITE_API_URL || "http://localhost:5002",
+          changeOrigin: true,
+          secure: false,
+        },
+      },
+    },
+  };
+});
