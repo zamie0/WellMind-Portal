@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
         preset: "vercel",
         vercel: {
           functions: {
-            runtime: "nodejs22.x",
+            runtime: "nodejs20.x",
           },
         },
         output: {
