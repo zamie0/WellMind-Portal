@@ -16,6 +16,11 @@ export default defineConfig(({ mode }) => {
       
       nitro({
         preset: "vercel",
+        vercel: {
+          functions: {
+            runtime: "nodejs22.x",
+          },
+        },
         output: {
           dir: ".vercel/output",
           publicDir: ".vercel/output/static",
