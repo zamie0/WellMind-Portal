@@ -31,8 +31,12 @@ export default defineConfig(({ mode }) => {
         // module-level "use client" directives inside node_modules.
         external: [
           '@tanstack/react-router',
+          '@tanstack/react-query',
           'sonner',
           /@radix-ui\/.*/,
+          /@tanstack\/react-query.*/,
+          /@tanstack\/react-start.*/,
+          /@tanstack\/start-.*/,
           /@tanstack\/.*/,
         ],
       },
