@@ -3,9 +3,6 @@
   "private": true,
   "sideEffects": false,
   "type": "module",
-  "engines": {
-    "node": "22.x"
-  },
   "scripts": {
     "dev": "concurrently \"node api/server.js\" \"vite dev\"",
     "api": "node api/server.js",
