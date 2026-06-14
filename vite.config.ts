@@ -13,6 +13,7 @@ export default defineConfig(({ mode }) => {
       tanstackStart({
         server: { entry: "server" },
       }),
+      
       nitro({
         preset: "vercel",
         output: {
@@ -25,6 +26,16 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       tsconfigPaths(),
     ],
+      ssr: {
+        // Externalize client-only libs so the SSR bundler doesn't attempt to process
+        // module-level "use client" directives inside node_modules.
+        external: [
+          '@tanstack/react-router',
+          'sonner',
+          /@radix-ui\/.*/,
+          /@tanstack\/.*/,
+        ],
+      },
     server: {
       proxy: {
         "/api": {
