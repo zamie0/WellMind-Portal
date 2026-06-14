@@ -46,6 +46,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
+const apkDownloadPath = "/downloads/app-release-unsigned.apk";
+const apkDownloadName = "WellMind-Mobile.apk";
+
 function Index() {
   const features = [
     {
@@ -153,9 +156,11 @@ function Index() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" className="rounded-full bg-emerald-600 hover:bg-emerald-700">
-              <Download className="h-4 w-4 mr-2" />
-              Download APK
+            <Button asChild size="lg" className="rounded-full bg-emerald-600 hover:bg-emerald-700">
+              <a href={apkDownloadPath} download={apkDownloadName}>
+                <Download className="h-4 w-4 mr-2" />
+                Download APK
+              </a>
             </Button>
 
             <Link to="/login">
@@ -269,9 +274,11 @@ function Index() {
             <p className="mt-4 opacity-90">
               A simple mobile experience that fits into your daily routine.
             </p>
-            <Button className="mt-6 bg-white text-emerald-700 hover:bg-slate-100 rounded-full">
-              <Download className="h-4 w-4 mr-2" />
-              Download APK
+            <Button asChild className="mt-6 bg-white text-emerald-700 hover:bg-slate-100 rounded-full">
+              <a href={apkDownloadPath} download={apkDownloadName}>
+                <Download className="h-4 w-4 mr-2" />
+                Download APK
+              </a>
             </Button>
           </div>
 
